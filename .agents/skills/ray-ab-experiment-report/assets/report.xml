@@ -15,7 +15,7 @@
 <blockquote><p><b>👉 口径说明</b></p><ul><li><b>前置期：</b></li><li><b>付款范围：</b></li><li><b>读数与读图：</b></li></ul></blockquote>
 <table><colgroup><col width="150"/><col width="670"/></colgroup><thead><tr><th><b>核心命题</b></th><th><b>核心结论</b></th></tr></thead><tbody><tr><td>本次实验支持什么业务决策？</td><td><p><b>决策</b></p><ol><li><b>章节中心句：</b>关键数字</li></ol></td></tr><tr><td>下一步应如何验证与决策？</td><td><ol><li><b>动作：</b>对象与检查指标</li></ol></td></tr></tbody></table>
 <h2>分析章节</h2><p><b>整章结论及其决策含义。</b></p>
-<ol><li seq="1"><b>完整判断：</b>检验过的变化值都标底色，显著的如 V1 创作率 <span background-color="rgb(251,191,188)">-12.00%</span>，不显著的如 <span background-color="rgba(222,224,227,0.8)">+3.00%</span>，未检出；再写比较、解释、边界。</li></ol>
+<ol><li seq="1"><b>完整判断：</b>检验过的变化值都标底色，显著的如 V1 创作率 <span background-color="rgb(251,191,188)">-12.00%</span>，不显著的如 <span background-color="rgba(222,224,227,0.8)">+3.00%</span>，不显著；再写比较、解释、边界。</li></ol>
 <sheet type="blank"/>
 <html5-block path="@./trend.html"/>
 <h1>Suggestions // 建议</h1>

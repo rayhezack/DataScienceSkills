@@ -170,7 +170,7 @@ class TestReport(unittest.TestCase):
     def test_lint(self):
         bad = "1. **V1 首订率下降约 12%。** 首订率 -12.00%（P=0.01），基本持平。\n[趋势图：A]\n[趋势图：A]"
         self.assertEqual(len(lint_text.lint(bad)), 5)
-        good = "1. **V1 显著损失首订：**V1 首订率 -12.00%，V2 未检出。\n[趋势图：A]\n> 💡 P=0.01"
+        good = "1. **V1 显著损失首订：**V1 首订率 -12.00%，V2 不显著，累计差在零上下来回。\n[趋势图：A]\n> 💡 P=0.01"
         self.assertEqual(lint_text.lint(good), [])
         self.assertEqual(lint_text.lint("<h2>x</h2><ol><li><b>判断</b><b>：</b>V1 -1%</li></ol>"), [])
 
@@ -185,7 +185,7 @@ class TestReport(unittest.TestCase):
         for got, want in zip(drill_check.adjust([0.01, 0.04, 0.03, 0.5]), [0.04, 0.16 / 3, 0.16 / 3, 0.5]):
             self.assertAlmostEqual(got, want)
         rows = [{"实验组": "V1", "指标": k, "p": p} for k, p in (("a", "0.001"), ("b", "0.04"), ("c", "0.6"), ("d", ""))]
-        self.assertEqual([x[4] for x in drill_check.check(rows, ["a", "b", "c", "d"])], ["可作依据", "线索", "未检出"])
+        self.assertEqual([x[4] for x in drill_check.check(rows, ["a", "b", "c", "d"])], ["可作依据", "线索", "不显著"])
         with self.assertRaises(ValueError):
             drill_check.check(rows, ["z"])
 
@@ -196,7 +196,7 @@ class TestReport(unittest.TestCase):
 
     def test_lint_repeat(self):
         same = "累计增量后期偏正但区间仍然跨零，仅作方向性观察"
-        text = "\n".join(f"{i}. **指标{i}未检出：**+{i}.5%，{same}。" for i in range(1, 4))
+        text = "\n".join(f"{i}. **指标{i}不显著：**+{i}.5%，{same}。" for i in range(1, 4))
         self.assertTrue(any("套用多次" in x[0] for x in lint_text.lint(text)))
 
     def test_from_recovery(self):

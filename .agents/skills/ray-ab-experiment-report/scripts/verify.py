@@ -128,7 +128,7 @@ def marks(content, rows):
             continue
         for m in re.finditer(r"[+-]\d[\d,]*(?:\.\d+)?(?:%|pp)", token):
             n, before = m[0], (seen + token[: m.start()])[-12:]
-            if not colour and re.search(r"(区间|上界|下界|至|预期的?|\d(?:%|pp) 和) ?[^，。；]{0,4}$", before):
+            if not colour and re.search(r"(区间|上界|下界|稳定在|至|预期的?|\d(?:%|pp) 和) ?[^，。；]{0,4}$", before):
                 continue
             expected = want.get(n, set())
             if colour not in (None, "灰", "绿" if n[0] == "+" else "红"):

@@ -22,7 +22,7 @@ def check(rows, metrics):
         raise ValueError(f"cup.csv 没有这些指标：{sorted(missing)}")
     batch = [r for r in rows if r["指标"] in metrics and r["p"]]
     q = adjust([float(r["p"]) for r in batch])
-    label = lambda p, x: "可作依据" if x < 0.05 else "线索" if p < 0.05 else "未检出"
+    label = lambda p, x: "可作依据" if x < 0.05 else "线索" if p < 0.05 else "不显著"
     return [(r["实验组"], r["指标"], float(r["p"]), x, label(float(r["p"]), x)) for r, x in zip(batch, q)]
 
 
