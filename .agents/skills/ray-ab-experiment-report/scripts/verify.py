@@ -89,22 +89,21 @@ def outer(content):
     require("策略差异" in settings, "缺策略差异表")
 
 
-GREEN, RED = "rgba(183,237,177,0.8)", "rgb(251,191,188)"
+GREEN, RED, GRAY = "rgba(183,237,177,0.8)", "rgb(251,191,188)", "rgba(222,224,227,0.8)"
+NAMES = {GREEN: "绿", "light-green": "绿", RED: "红", "light-red": "红", GRAY: "灰", "light-gray": "灰"}
 
 
 def marks(content, rows):
-    """Significant changes in the body carry a background; the rest do not.
+    """Every tested change in the body carries a background.
 
-    rows: cup.csv rows. Notes (💡) and interval bounds are skipped. Returns signed
-    numbers absent from cup.csv, to be judged by hand.
+    Significant: green up, red down. Not significant or 线索: gray. rows: cup.csv rows.
+    Interval bounds are skipped. Returns signed numbers that cup.csv cannot settle,
+    to be judged by hand.
     """
     start = content.find("护栏指标速览<")
     require(start >= 0, "找不到护栏指标速览，无法定位正文")
     end = re.search(r"<h1\b[^>]*>附件", content)
     body = content[start : end.start() if end else len(content)]
-    body = re.sub(
-        r"<blockquote\b[^>]*>(?:(?!</blockquote>).)*?💡.*?</blockquote>", "", body, flags=re.S
-    )
     want = {}
     for r in rows:
         if not r["p"]:
@@ -114,14 +113,13 @@ def marks(content, rows):
         if r["相对差"]:
             texts |= {f"{float(r['相对差']):+.{n}%}" for n in (1, 2)}
         for t in texts:
-            want.setdefault(t, set()).add(sig)
-    wrong, manual, colour = [], [], None
-    seen = ""
+            want.setdefault(t, set()).add(("绿" if t[0] == "+" else "红") if sig else "灰")
+    wrong, manual, colour, seen = [], [], None, ""
     for token in re.split(r"(<[^>]+>)", body):
         if token.startswith("<"):
             if token.startswith("<span"):
                 m = re.search(r'background-color="([^"]+)"', token)
-                colour = m[1].replace(" ", "") if m else None
+                colour = NAMES.get(m[1].replace(" ", ""), "其他色") if m else None
             elif token == "</span>":
                 colour = None
             elif re.match(r"</?(p|li|td|h[1-6])\b", token):
@@ -129,17 +127,15 @@ def marks(content, rows):
             continue
         for m in re.finditer(r"[+-]\d[\d,]*(?:\.\d+)?(?:%|pp)", token):
             n, before = m[0], (seen + token[: m.start()])[-12:]
-            if re.search(r"(区间|上界|下界|至|预期的?|\d(?:%|pp) 和) ?[^，。；]{0,4}$", before) and not colour:
+            if not colour and re.search(r"(区间|上界|下界|至|预期的?|\d(?:%|pp) 和) ?[^，。；]{0,4}$", before):
                 continue
-            right = (GREEN, "light-green") if n[0] == "+" else (RED, "light-red")
-            if colour and colour not in right:
+            expected = want.get(n, set())
+            if colour not in (None, "灰", "绿" if n[0] == "+" else "红"):
                 wrong.append(f"{n} 底色与方向不符")
-            elif want.get(n) == {True} and not colour:
-                wrong.append(f"{n} 显著，未标底色")
-            elif want.get(n) == {False} and colour:
-                wrong.append(f"{n} 不显著或为线索，不应标底色")
-            elif len(want.get(n, ())) != 1:
-                manual.append(n + ("（已标）" if colour else "（未标）"))
+            elif len(expected) == 1 and colour not in expected:
+                wrong.append(f"{n} 应标{next(iter(expected))}，现为{colour or '未标'}")
+            elif len(expected) != 1:
+                manual.append(f"{n}（{colour or '未标'}）")
         seen += token
     require(not wrong, "正文底色：" + "；".join(wrong))
     return manual

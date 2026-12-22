@@ -118,8 +118,9 @@ def sheet(spec, results, name):
 def cite(text, results, metrics):
     def highlighted(value, delta, p):
         if p >= 0.05 or not delta:
-            return value
-        color = "rgba(183,237,177,0.8)" if delta > 0 else "rgb(251,191,188)"
+            color = "rgba(222,224,227,0.8)"
+        else:
+            color = "rgba(183,237,177,0.8)" if delta > 0 else "rgb(251,191,188)"
         return f'<span background-color="{color}">{value}</span>'
 
     def fmt(match):

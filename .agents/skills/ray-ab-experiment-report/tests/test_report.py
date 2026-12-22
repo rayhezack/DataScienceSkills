@@ -82,7 +82,7 @@ class TestReport(unittest.TestCase):
             self.assertEqual(result.count(color), 2)
             self.assertIn(f">{delta:+.2%}</span>", result)
         flat = ev.cite("{{V1|m|rel}}", {("V1", "m"): [.95, 1, -.05, -.05, .05, ""]}, {"m": {"type": "rate"}})
-        self.assertEqual(flat, "-5.00%")
+        self.assertEqual(flat, '<span background-color="rgba(222,224,227,0.8)">-5.00%</span>')
 
     def test_fill(self):
         out = report.fill(self.d, self.values, BODY)
@@ -143,16 +143,14 @@ class TestReport(unittest.TestCase):
         rows = [dict(绝对差="-0.05", 相对差="-0.12", p="0.0001", 备注=""),
                 dict(绝对差="0.0009", 相对差="0.03", p="0.6", 备注=""),
                 dict(绝对差="-0.03", 相对差="-0.08", p="0.02", 备注="线索")]
-        red = f'<span background-color="{verify.RED}">'
-        page = "<h1>护栏指标速览</h1><ol><li>创作率 {}，D7 {}，区间上界 +9.0%；新用户 {}；某段 -7.0%</li></ol><blockquote><p>💡 -12.00%</p></blockquote><h1>附件</h1>"
-        ok = red + "-12.00%</span>"
-        self.assertEqual(verify.marks(page.format(ok, "+3.00%", "-8.00%"), rows), ["-7.0%（未标）"])
-        for bad in [("-12.00%", "+3.00%", "-8.00%"),
-                    (ok, f'<span background-color="{verify.GREEN}">+3.00%</span>', "-8.00%"),
-                    (ok, "+3.00%", red + "-8.00%</span>"),
-                    (ok.replace(verify.RED, verify.GREEN), "+3.00%", "-8.00%")]:
+        c = lambda n, colour: f'<span background-color="{colour}">{n}</span>'
+        page = "<h1>护栏指标速览</h1><ol><li>创作率 {}，D7 {}，区间上界 +9.0%；新用户 {}；某段 -7.0%</li></ol><h1>附件</h1>"
+        good = [c("-12.00%", verify.RED), c("+3.00%", verify.GRAY), c("-8.00%", verify.GRAY)]
+        self.assertEqual(verify.marks(page.format(*good), rows), ["-7.0%（未标）"])
+        for i, bad in [(0, "-12.00%"), (0, c("-12.00%", verify.GREEN)), (0, c("-12.00%", verify.GRAY)),
+                       (1, "+3.00%"), (1, c("+3.00%", verify.GREEN)), (2, "-8.00%"), (2, c("-8.00%", verify.RED))]:
             with self.assertRaises(ValueError):
-                verify.marks(page.format(*bad), rows)
+                verify.marks(page.format(*good[:i], bad, *good[i + 1:]), rows)
 
     def test_outer(self):
         text = (Path(verify.__file__).parents[1] / "assets/report.xml").read_text()

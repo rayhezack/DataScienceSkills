@@ -25,7 +25,7 @@ python3 -m unittest discover -s tests -v
 
 - **spec.json**（样例 tests/example.json）定义方案、窗口、人群、指标和分母。days 指需完整经过的日数，last_entry 为最后一批合格进组日。首订实验填 first_subscription：overall 和 unpaid 填两个指标键，eligibility 填 before_entry，history_start 填可追溯历史首日。检查脚本只验证声明和日期，实际 SQL 仍须核对。
 - **cup.csv** 由上面的 `--cup-csv` 生成，保留数值精度，“指标”列是 metrics.json 里的 name。已有 ab_recovery.py 结果时用 `from_recovery.py 结果_results.csv --cup cup.csv` 转换，画趋势另加 `--tool` 等参数，见 `--help`。经典检验的行，协变量写“经典检验”，spec 里该指标的 covariate 也写“经典检验”。行键为实验组与指标，必须和 spec 一致；不同人群用不同指标键。type 可选 rate、usd、orders、mean、count。人群描述、路径和 SRM 不走检验表。
-- **填数：** 正文里写 {{实验组|指标键|rel}}，支持 rel、abs、test、control、sig。cite 填入数字，只给显著的 rel 和 abs 着底色，检验结果一律用占位符填，手写会漏标底色。cup.csv 里没有的显著值（如分时段结果）手工包 `<span background-color="rgba(183,237,177,0.8)">`（正）或 `"rgb(251,191,188)"`（负）。两组的原始值不标，显著时在后面补一个带底色的差值。
+- **填数：** 正文里写 {{实验组|指标键|rel}}，支持 rel、abs、test、control、sig。cite 填入数字，并给 rel 和 abs 着底色：显著的绿或红，不显著的灰。检验结果一律用占位符填，手写会漏标底色。cup.csv 里没有的检验值（如分时段结果）手工包 `<span background-color="rgba(183,237,177,0.8)">`（显著为正）、`"rgb(251,191,188)"`（显著为负）或 `"rgba(222,224,227,0.8)"`（不显著）。两组的原始值不标，显著时在后面补一个带底色的差值。
 - **trend.json**（样例 tests/trend.json）日期为 ISO 连续日，series 按比较对象给每日 [累计差, 95%下界, 95%上界]，取逐日累计的 CUPED 估计，由 `--trend-json` 生成。比例差及上下界同时乘 100 转 pp。最后一日须与表内结果一致。改用经典估计时加 "estimator": "经典"。
 - **chart_rules.json** 按正文及附录顺序，每个元素为 [最近章节标题, 紧邻论点或图注中的原文短语, 按顺序列出的子图指标名数组]。从论证图写出，不从成图反推。每版导出用独立目录，避免同名 HTML 覆盖。
 - **UI 图**先看原图再写图注，参考 assets/ui.xml。没有同场景图时写明缺口。
@@ -34,7 +34,7 @@ python3 -m unittest discover -s tests -v
 
 - 单表能读清的结果、分层、漏斗和路径用可编辑原生 Sheet，列名写明业务对象和分母。仅当额外维度使单表难读时用交互 HTML 表。逐日误差线图用 HTML 块。
 - 分层结果用“分层列 + 八列”的九列表，分层列与分析视角列分别合并。sheet 命令只生成八列，九列表在其基础上加列；verify.py sheet 只校验八列表，九列表自行逐格回读。
-- 只给显著的差异数值着底色：正差绿、负差红。不显著的、标“线索”的、描述值、原始值和 P 值都不着色，表格和正文一致。
+- 内嵌检验表只给显著的差异数值着底色：正差绿、负差红；不显著的、标“线索”的、描述值、原始值和 P 值都不着色。正文不同，不显著的和标“线索”的变化值要标灰。
 
 ## 飞书
 
