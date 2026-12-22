@@ -147,6 +147,8 @@ class TestReport(unittest.TestCase):
         page = "<h1>护栏指标速览</h1><ol><li>创作率 {}，D7 {}，区间上界 +9.0%；新用户 {}；某段 -7.0%</li></ol><h1>附件</h1>"
         good = [c("-12.00%", verify.RED), c("+3.00%", verify.GRAY), c("-8.00%", verify.GRAY)]
         self.assertEqual(verify.marks(page.format(*good), rows), ["-7.0%（未标）"])
+        other = page.replace("某段 -7.0%", "某段 " + c("-12.0%", verify.GRAY))
+        self.assertEqual(verify.marks(other.format(*good), rows), ["-12.0%（灰）"])
         for i, bad in [(0, "-12.00%"), (0, c("-12.00%", verify.GREEN)), (0, c("-12.00%", verify.GRAY)),
                        (1, "+3.00%"), (1, c("+3.00%", verify.GREEN)), (2, "-8.00%"), (2, c("-8.00%", verify.RED))]:
             with self.assertRaises(ValueError):

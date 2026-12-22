@@ -97,7 +97,8 @@ def marks(content, rows):
     """Every tested change in the body carries a background.
 
     Significant: green up, red down. Not significant or 线索: gray. rows: cup.csv rows.
-    Interval bounds are skipped. Returns signed numbers that cup.csv cannot settle,
+    Interval bounds are skipped. One-decimal numbers may round from another metric,
+    so they are never matched. Returns signed numbers that cup.csv cannot settle,
     to be judged by hand.
     """
     start = content.find("护栏指标速览<")
@@ -109,9 +110,9 @@ def marks(content, rows):
         if not r["p"]:
             continue
         sig = float(r["p"]) < 0.05 and "线索" not in (r.get("备注") or "")
-        texts = {f"{float(r['绝对差']) * 100:+.{n}f}pp" for n in (1, 2, 3)}
+        texts = {f"{float(r['绝对差']) * 100:+.{n}f}pp" for n in (2, 3)}
         if r["相对差"]:
-            texts |= {f"{float(r['相对差']):+.{n}%}" for n in (1, 2)}
+            texts.add(f"{float(r['相对差']):+.2%}")
         for t in texts:
             want.setdefault(t, set()).add(("绿" if t[0] == "+" else "红") if sig else "灰")
     wrong, manual, colour, seen = [], [], None, ""
