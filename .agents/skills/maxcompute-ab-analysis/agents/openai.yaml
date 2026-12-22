@@ -1,0 +1,4 @@
+interface:
+  display_name: "AB Analysis"
+  short_description: "SRM and CUPED tests on a user-level CSV"
+  default_prompt: "Use $maxcompute-ab-analysis to run SRM and hypothesis tests on my user-level CSV."

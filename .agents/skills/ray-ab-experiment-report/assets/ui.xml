@@ -1,0 +1,2 @@
+<grid><column width-ratio="0.5"><p><b>${control}</b></p><img path="@./control.png" caption="${control_caption}"/></column><column width-ratio="0.5"><p><b>${treatment}</b></p><img path="@./treatment.png" caption="${treatment_caption}"/></column></grid>
+<p>${observation_and_limit}</p>

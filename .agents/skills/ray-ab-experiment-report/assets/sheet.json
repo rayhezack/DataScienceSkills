@@ -1,0 +1,68 @@
+{
+  "columns": [
+    "分析视角",
+    "指标",
+    "实验组指标值",
+    "对照组指标值",
+    "绝对差异",
+    "相对差异",
+    "CUPED P值",
+    "显著性"
+  ],
+  "header": {
+    "background_color": "#051b2c",
+    "font_color": "#FFFFFF",
+    "font_size": 11,
+    "font_weight": "bold",
+    "horizontal_alignment": "center",
+    "vertical_alignment": "middle"
+  },
+  "body": {
+    "font_color": "#1F2937",
+    "font_size": 10,
+    "horizontal_alignment": "left",
+    "vertical_alignment": "middle",
+    "background_color": "#FFFFFF"
+  },
+  "widths": [
+    {
+      "range": "A:A",
+      "size": 81
+    },
+    {
+      "range": "B:B",
+      "size": 126
+    },
+    {
+      "range": "C:D",
+      "size": 111
+    },
+    {
+      "range": "E:F",
+      "size": 100
+    },
+    {
+      "range": "G:G",
+      "size": 103
+    },
+    {
+      "range": "H:H",
+      "size": 100
+    }
+  ],
+  "formats": {
+    "rate": "0.00%",
+    "usd": "$0.00",
+    "orders": "0.0000",
+    "mean": "0.00",
+    "count": "#,##0"
+  },
+  "positive": {
+    "background_color": "#C6EFCE",
+    "font_color": "#006100"
+  },
+  "negative": {
+    "background_color": "#FFC7CE",
+    "font_color": "#9C0006"
+  }
+}

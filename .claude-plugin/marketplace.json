@@ -1,0 +1,17 @@
+{
+  "name": "pollo-ds",
+  "owner": { "name": "rayhezack" },
+  "metadata": { "description": "数据分析 skill" },
+  "plugins": [
+    {
+      "name": "ab",
+      "description": "AB 实验回收：SRM、CUPED 检验、论证图和回收报告结构；取数与飞书用使用者自己的权限",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/ray-ab-experiment-report",
+        "./.agents/skills/maxcompute-ab-analysis"
+      ]
+    }
+  ]
+}

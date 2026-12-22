@@ -1,0 +1,25 @@
+<table><colgroup><col width="120"/><col width="260"/></colgroup><tbody><tr><td vertical-align="top"><p>DA owner</p></td><td vertical-align="top"><p>姓名</p></td></tr><tr><td vertical-align="top"><p>PM owner</p></td><td vertical-align="top"><p>姓名</p></td></tr></tbody></table>
+<h1>Background and Expectation // 实验背景和预期</h1>
+<h2>Background // 背景</h2>
+<blockquote><p><b>用户遇到的问题，以及这次改动为什么可能有用。</b></p><ol><li seq="1"><b>问题出在哪：</b><ol><li seq="1"><b>子判断：</b>数字证据</li><li seq="2"><b>子判断：</b>数字证据</li></ol></li><li seq="2"><b>现有做法为什么不够：</b>数字证据</li><li seq="3"><b>改动还会影响谁，或已有证据为什么不足以下结论：</b>说明</li></ol></blockquote>
+<h2>Expectation // 预期</h2>
+<blockquote><p><b>本轮要验证，某项改动能否带来某个结果。</b></p><ol><li seq="1"><b>改动有没有生效？</b>看哪些指标</li><li seq="2"><b>用户行为有没有变？</b>看哪些指标</li><li seq="3"><b>目标价值有没有提升？</b>看哪些指标，预期值是多少</li><li seq="4"><b>有没有代价？</b>看哪些指标</li></ol></blockquote>
+<table><colgroup><col width="178"/><col width="630"/></colgroup><tbody><tr><td vertical-align="top"><p>Key Metrics</p><p>//核心指标</p></td><td vertical-align="top"><p>指标 = 分子 / 分母</p></td></tr><tr><td rowspan="2" vertical-align="top"><p>Process Metrics</p><p>//过程指标</p></td><td vertical-align="top"><p>一类过程指标</p></td></tr><tr><td vertical-align="top"><p>另一类过程指标</p></td></tr><tr><td vertical-align="top"><p>Guardrail Metrics</p><p>//护栏指标</p></td><td vertical-align="top"><p>护栏指标</p></td></tr></tbody></table>
+<h2>AB-test settings // 实验配置</h2>
+<blockquote><p><b>各组差在哪一处。</b>逐组说明改了什么，以及哪些并行改动拆不开。</p></blockquote>
+<blockquote><ul><li><b>取数周期：</b>起止日期、总人数、行为数据截止日</li><li><b>实验单位：</b>分流主键、比例、剔除规则</li><li><b>分流时机：</b>何时进组，指标从何时起算</li><li><b>生效范围：</b>端、人群、页面，设计文档或 PRD 链接</li><li><b>实验判断：</b>显著性规则。<span background-color="light-green">显著提升</span>、<span background-color="light-red">显著下降</span>按此颜色标注，不显著的不标颜色。不显著只表示样本不足以确认，不表示没有影响。</li></ul></blockquote>
+<table><colgroup><col width="105"/><col width="350"/><col width="350"/></colgroup><thead><tr><th vertical-align="top"><p>策略差异</p></th><th vertical-align="top"><p><b>V0（Control）</b></p></th><th vertical-align="top"><p><b>V1</b></p></th></tr></thead><tbody><tr><td vertical-align="top"><p>界面或场景</p></td><td vertical-align="top"><p>该组的做法</p><p>【截图待补】</p></td><td vertical-align="top"><p>该组的做法</p><p>【截图待补】</p></td></tr></tbody></table>
+<h1>Guardrail Metrics Review // 护栏指标速览</h1>
+<table><thead><tr><th>指标</th><th>结果</th><th>解读</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr></tbody></table>
+<h1>Insights // 核心发现</h1>
+<blockquote><p><b>👉 口径说明</b></p><ul><li><b>前置期：</b></li><li><b>付款范围：</b></li><li><b>读数与读图：</b></li></ul></blockquote>
+<table><colgroup><col width="150"/><col width="670"/></colgroup><thead><tr><th><b>核心命题</b></th><th><b>核心结论</b></th></tr></thead><tbody><tr><td>本次实验支持什么业务决策？</td><td><p><b>决策</b></p><ol><li><b>章节中心句：</b>关键数字</li></ol></td></tr><tr><td>下一步应如何验证与决策？</td><td><ol><li><b>动作：</b>对象与检查指标</li></ol></td></tr></tbody></table>
+<h2>分析章节</h2><p><b>整章结论及其决策含义。</b></p>
+<ol><li seq="1"><b>完整判断：</b>显著的变化值标底色，如 V1 创作率 <span background-color="rgb(251,191,188)">-12.00%</span>，不显著的不标；再写比较、解释、边界。</li></ol>
+<sheet type="blank"/>
+<html5-block path="@./trend.html"/>
+<h1>Suggestions // 建议</h1>
+<ul><li><b>动作：</b>对象、改动、验证指标、窗口，回指正文论点。</li></ul>
+<h1>附件</h1>
+<h2>SRM 结果</h2><sheet type="blank"/>
+<h2>核心指标累积趋势</h2>

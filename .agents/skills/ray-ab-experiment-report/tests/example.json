@@ -1,0 +1,44 @@
+{
+  "experiment": "合成示范",
+  "sources": [
+    "示范实验方案"
+  ],
+  "unit": "UID",
+  "scope": "Web",
+  "overlap": "合成数据，无并行实验",
+  "control": "V0",
+  "arms": [
+    "V1"
+  ],
+  "strategies": {
+    "V0": "原入口",
+    "V1": "入口前置"
+  },
+  "start": "2026-01-08",
+  "end": "2026-01-14",
+  "pre_start": "2026-01-01",
+  "pre_end": "2026-01-07",
+  "primary": "orders",
+  "metrics": {
+    "orders": {
+      "label": "人均订单量",
+      "type": "orders",
+      "population": "全量",
+      "numerator": "有效订单数",
+      "denominator": "进组人数",
+      "platform": "Web",
+      "origin": "first_exposure_time",
+      "covariate": "pre_orders"
+    },
+    "rate": {
+      "label": "付费率",
+      "type": "rate",
+      "population": "全量",
+      "numerator": "付款人数",
+      "denominator": "进组人数",
+      "platform": "Web",
+      "origin": "first_exposure_time",
+      "covariate": "pre_visit"
+    }
+  }
+}
