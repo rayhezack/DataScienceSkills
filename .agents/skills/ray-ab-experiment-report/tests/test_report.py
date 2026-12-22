@@ -139,6 +139,18 @@ class TestReport(unittest.TestCase):
         with self.assertRaises(ValueError):
             trend.render(self.t)
 
+    def test_trend_read(self):
+        from trend_read import read
+        line = lambda values, half: {f"d{i:02}": [v, v - half, v + half] for i, v in enumerate(values)}
+        lean = read(line([-1.7, -1.3] + [-0.7, -0.65, -0.62] * 4, 0.8))
+        self.assertIn("倾向于下降", lean["verdict"])
+        self.assertEqual((lean["same"], lean["days"], lean["since"]), (14, 12, "d02"))
+        self.assertIn("幅度还没稳定", read(line([1 / (i + 1) for i in range(12)], 2))["verdict"])
+        self.assertIn("看不出方向", read(line([0.1, -0.1] * 6, 1))["verdict"])
+        self.assertIn("显著提升", read(line([1.0] * 9, 0.5))["verdict"])
+        self.assertIn("样本够用", read(line([0.1] * 9, 0.3), target=0.5)["verdict"])
+        self.assertIn("倾向于提升", read(line([0.1] * 9, 0.3), target=0.35)["verdict"])
+
     def test_marks(self):
         rows = [dict(绝对差="-0.05", 相对差="-0.12", p="0.0001", 备注=""),
                 dict(绝对差="0.0009", 相对差="0.03", p="0.6", 备注=""),

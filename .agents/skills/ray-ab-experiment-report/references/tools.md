@@ -13,6 +13,7 @@ python3 scripts/report.py cite spec.json --cup cup.csv --body body.xml --output 
 python3 scripts/lint_text.py body.xml
 python3 scripts/report.py trend trend.json --output trend.html
 python3 scripts/verify.py html trend.html
+python3 scripts/trend_read.py trend.json --target D1留存率=0.5
 python3 scripts/verify.py outer body.xml
 python3 scripts/verify.py marks body.xml cup.csv
 python3 scripts/chart_claims.py actual.json chart_rules.json
