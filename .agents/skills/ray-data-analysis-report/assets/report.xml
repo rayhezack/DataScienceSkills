@@ -1,0 +1,17 @@
+<title>业务对象 + 要回答的问题</title>
+<h1>Background // 背景与问题</h1>
+<blockquote><p><b>业务遇到什么问题。</b></p><ol><li><b>已知事实：</b>一个关键数字</li><li><b>已知事实：</b>一个关键数字</li></ol><p>这份报告要决定：对象 + 动作。</p></blockquote>
+<h1>Conclusion // 核心结论</h1>
+<p><b>决定 + 先后。</b></p>
+<p><b>推断过程：</b>各章中心句用“所以、但”连成一条主线，末句落到决定。</p>
+<table><colgroup><col width="150"/><col width="400"/><col width="270"/></colgroup><thead><tr><th background-color="rgba(245,246,247,0.9)"><h6><span text-color="rgb(36,91,219)">核心命题</span></h6></th><th background-color="rgba(245,246,247,0.9)"><h6><span text-color="rgb(36,91,219)">核心结论</span></h6></th><th background-color="rgba(245,246,247,0.9)"><h6><span text-color="rgb(36,91,219)">落地策略</span></h6></th></tr></thead><tbody><tr><td vertical-align="top"><p><b>第 1 章回答的业务问题？</b></p></td><td vertical-align="top"><p><b>第 1 章中心句</b></p><ol><li><b>主张：</b>关键数字</li><li><b>主张：</b>关键数字</li></ol></td><td vertical-align="top"><ol><li><b>对象：</b></li><li><b>做法：</b>要做实验时写清分组</li><li><b>验收：</b>指标；什么结果会改变决定</li></ol></td></tr></tbody></table>
+<h1>Insights // 分析</h1>
+<h2>一、章标题写主张</h2>
+<p><b>中心句：直接回答本章命题的主张。</b></p>
+<ol><li><b>主张：</b>数据；比较；解释；下一环要回答的问题。</li></ol>
+<html5-block path="@./trend.html"/><!-- 论点引用走势时才放：render_block.py trend -->
+<sheet type="blank"/><!-- 表内第一行：表 1　它回答的问题；最后一行：口径：对象、时间、分母、单位 -->
+<h1>Suggestions // 建议</h1>
+<ol><li><b>动作：</b>对象、看哪个指标、什么结果会改变决定（见第 n 章）</li></ol>
+<h1>Notes // 口径说明</h1>
+<ul><li><b>人群和时间：</b></li><li><b>未入库口径：</b></li><li><b>没有核实的事：</b></li></ul>

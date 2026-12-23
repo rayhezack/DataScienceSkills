@@ -1,0 +1,88 @@
+<!--
+  PRD 正文骨架（飞书 docx XML）。{{...}} 为占位符，写入前必须全部替换或删除。
+  表头底色统一 rgba(245,246,247,0.9)；单元格 vertical-align="top"。
+  owner 用 <cite type="user" user-id="ou_xxx" user-name="姓名"></cite>，id 从参考文档 fetch 得到，不要猜。
+  不适用的章节整章去掉。
+-->
+<table><colgroup><col width="160"/><col width="600"/></colgroup><tbody>
+<tr><td vertical-align="top"><p>DA owner</p></td><td vertical-align="top"><p>{{cite}}</p></td></tr>
+<tr><td vertical-align="top"><p>PM owner</p></td><td vertical-align="top"><p>{{cite}}</p></td></tr>
+<tr><td vertical-align="top"><p>状态</p></td><td vertical-align="top"><p>草稿，待评审</p></td></tr>
+</tbody></table>
+
+<h1>Background//需求背景</h1>
+<h2>What are we building?//需求概述</h2>
+<p>{{一段话：在哪个页面/环节，哪些用户，做了什么动作时，V1 给出什么；接受后怎样，拒绝后怎样；V0 维持线上逻辑；哪些东西不变。不超过约 320 字，不套括号。}}</p>
+
+<h2>Why build it?//需求背景</h2>
+<ol>
+<li><b>{{判断 1：问题出在哪个环节}}：</b>{{数据，带方向与对比}}，因此做功点放在{{环节}}。</li>
+<li><b>{{判断 2：上一期教训决定本期形态}}：</b>{{数据}}。</li>
+<li><b>{{判断 3：本期参数或范围为什么这样定}}：</b>{{数据}}。</li>
+<li><b>{{判断 4，可选：依赖的能力已具备}}：</b>{{数据}}。</li>
+</ol>
+<blockquote><p>详细论证见 {{分析文档 mention}} 与 {{上一期实验文档 mention}}，本节只保留决定本次需求范围的{{三/四}}点。</p></blockquote>
+
+<h2>Expected deliver time from PM//期望交付时间</h2>
+<table><colgroup><col width="260"/><col width="200"/><col width="300"/></colgroup>
+<thead><tr><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>项目</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>时间</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>版本 / 端</p></th></tr></thead>
+<tbody><tr><td vertical-align="top"><p>期望交付时间</p></td><td vertical-align="top"><p>{{日期或「待排期确认」}}</p></td><td vertical-align="top"><p>{{端}}</p></td></tr></tbody></table>
+
+<h2>Competitor Research//竞品调研</h2>
+<p><b>{{结论：几家里有几家怎么做，我们跟哪一种}}</b></p>
+<table><colgroup><col width="230"/><col width="300"/><col width="230"/></colgroup>
+<thead><tr><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>{{比较的那件事}}</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>产品</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>依据</p></th></tr></thead>
+<tbody><tr><td vertical-align="top"><p>{{做法 A}}</p></td><td vertical-align="top"><p>{{产品名、产品名}}</p></td><td vertical-align="top"><p>{{实测 / 定价页}}</p></td></tr></tbody></table>
+<p><b>{{借鉴的交互}}：</b>{{怎么用，哪一点不照搬}}</p>
+<!-- 一到三张截图，caption 写「图 N 产品：哪一步」 -->
+<blockquote><p>{{日期}} 核对。来源：{{链接}}</p></blockquote>
+
+<h2>Goals//需求目标</h2>
+<p>{{提升 Y，且 X 不受损}}</p>
+
+<h2>Key Results//核心结果指标</h2>
+<table><colgroup><col width="150"/><col width="190"/><col width="250"/><col width="170"/></colgroup>
+<thead><tr><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>分组</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>指标</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>口径（分母都是入组人数，另注的除外）</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>目标</p></th></tr></thead>
+<tbody><tr><td vertical-align="top"><p>Key Metrics//核心指标</p></td><td vertical-align="top"><p>{{指标}}</p></td><td vertical-align="top"><p>{{口径}}</p></td><td vertical-align="top"><p>{{目标}}</p></td></tr>
+<tr><td vertical-align="top"><p>Process Metrics//过程指标</p></td><td vertical-align="top"><p>{{指标}}</p></td><td vertical-align="top"><p>{{口径}}</p></td><td vertical-align="top"><p>{{目标或「[待 DS 预注册]」}}</p></td></tr>
+<tr><td vertical-align="top"><p>Guardrail Metrics//护栏指标</p></td><td vertical-align="top"><p>{{指标}}</p></td><td vertical-align="top"><p>{{口径，附历史参考值}}</p></td><td vertical-align="top"><p>V1 不显著低于 V0</p></td></tr></tbody></table>
+
+<h1>Requirement Detail//需求细节</h1>
+<h2>User Interaction &amp; Design//用户交互&amp;设计</h2>
+<p><a href="{{Figma 链接}}">Figma Mockup 设计稿</a></p>
+<p><b>只改{{几}}处：{{…}}。其余和线上相同。</b></p>
+<!-- 步骤表：每行结构见 interaction-spec.md -->
+<table><colgroup><col width="128"/><col width="413"/><col width="234"/><col width="260"/></colgroup>
+<thead><tr><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>Steps//链路步骤</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>Interactions//交互逻辑</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>Online version//线上版本（V0，现状）</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>Expected design//预期设计（V1）</p></th></tr></thead>
+<tbody>
+<tr><td vertical-align="top"><p><b>1. {{步骤名：动作 + 结果}}</b></p></td><td vertical-align="top"><ol><li>{{用户做了什么，看到：}}<ul><li><b>图中 1：</b>{{是什么，有什么用}}</li></ul></li><li>验收：{{可测的标准，没有就删}}</li></ol></td><td vertical-align="top"><img src="{{token}}" caption="线上：{{…}}" align="center" width="{{w}}" height="{{h}}"/></td><td vertical-align="top"><img src="{{token}}" caption="{{哪类用户 / 哪条路径}}" align="center" width="{{w}}" height="{{h}}"/></td></tr>
+</tbody></table>
+
+<h2>{{商品}}与计费规则</h2>
+<ol><li><b>{{规则名}}：</b>{{}}</li></ol>
+
+<!-- 没有需要论证的参数时，去掉下面这一章 -->
+<h2>{{关键参数，如 优惠有效期}}</h2>
+<p><b>{{参数取值}}：{{数据依据，带对比}}。</b>{{与其他方案的取舍}}。{{行为细节见交互表步骤 N}}。</p>
+<p>口径：{{数据来源与代理关系；上线后如何复核}}。</p>
+
+<h2>Localization Strings//本地化文案</h2>
+<table><colgroup><col width="128"/><col width="195"/><col width="375"/><col width="92"/></colgroup>
+<thead><tr><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>场景 / 位置</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>Key</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>UX writing（EN / 中）</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>端</p></th></tr></thead>
+<tbody><tr><td vertical-align="top"><p>{{}}</p></td><td vertical-align="top"><p>{{}}</p></td><td vertical-align="top"><p>{{}}</p></td><td vertical-align="top"><p>{{}}</p></td></tr></tbody></table>
+
+<h2>Compliance and security strategy//合规和安全策略</h2>
+<p>{{步骤表里没有的合规要求}}。文案上线前由支付与法务确认。</p>
+
+<h2>Tracking &amp; Data Definition//埋点与数据口径</h2>
+<p>DS 出具最终埋点方案</p>
+
+<h1>Experiment Design//实验设计</h1>
+<p>实验人群：{{}}</p>
+<p>分流节点：{{}}</p>
+<p>分析口径：{{样本首次命中后几天内}}</p>
+<table><colgroup><col width="80"/><col width="260"/><col width="250"/><col width="190"/></colgroup>
+<thead><tr><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>分组</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>{{变化点 1}}</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>{{变化点 2}}</p></th><th background-color="rgba(245,246,247,0.9)" vertical-align="top"><p>验证问题</p></th></tr></thead>
+<tbody><tr><td vertical-align="top"><p>{{}}</p></td><td vertical-align="top"><p>{{}}</p></td><td vertical-align="top"><p>{{}}</p></td><td vertical-align="top"><p>{{}}</p></td></tr></tbody></table>
+
+<!-- 有会影响开发的未决事项才写：<h1>附录</h1><h2>开放问题</h2>，列：问题 | 影响 | 负责人 -->

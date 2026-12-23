@@ -1,7 +1,7 @@
 {
   "name": "pollo-ds",
   "owner": { "name": "rayhezack" },
-  "metadata": { "description": "数据分析 skill" },
+  "metadata": { "description": "数据分析与产品文档 skill" },
   "plugins": [
     {
       "name": "ab",
@@ -12,6 +12,20 @@
         "./.agents/skills/ray-ab-experiment-report",
         "./.agents/skills/maxcompute-ab-analysis"
       ]
+    },
+    {
+      "name": "analysis",
+      "description": "业务分析报告：策略分析、异动诊断、方案选择和前后对比，先画论证图再写正文",
+      "source": "./",
+      "strict": false,
+      "skills": ["./.agents/skills/ray-data-analysis-report"]
+    },
+    {
+      "name": "prd",
+      "description": "产品 PRD：固定章节、交互步骤表、三层指标和交付前冷读",
+      "source": "./",
+      "strict": false,
+      "skills": ["./.agents/skills/ray-prd-writing"]
     }
   ]
 }

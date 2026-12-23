@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ray Data Analysis Report"
+  short_description: "按固定结构和推断链写策略分析、异动诊断和方案选择报告"
+  default_prompt: "Use $ray-data-analysis-report to write this Chinese analysis: draw the argument map first, then fill the fixed structure with one argument per link."
+
