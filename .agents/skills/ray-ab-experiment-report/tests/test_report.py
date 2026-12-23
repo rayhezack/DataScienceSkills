@@ -200,12 +200,12 @@ class TestReport(unittest.TestCase):
         self.assertEqual(lint_text.lint(good), [])
         self.assertEqual(lint_text.lint("<h2>x</h2><ol><li><b>判断</b><b>：</b>V1 -1%</li></ol>"), [])
 
-    def test_lint_marks_and_length(self):
+    def test_lint_marks(self):
         inline = "1. **V1 有损失：**首订率下降了 12.00%。[表][趋势图：A]"
         self.assertEqual(len(lint_text.lint(inline)), 1)
         self.assertEqual(len(lint_text.lint("| 决策 | 首订率下降 12.00% |")), 1)
         self.assertEqual(lint_text.lint("1. **SRM 不通过：**P=0.01。"), [])
-        self.assertTrue(any("字" in x[0] for x in lint_text.lint("1. **判断：**" + "很长" * 140)))
+        self.assertEqual(lint_text.lint("1. **判断：**" + "很长" * 140), [])
 
     def test_check(self):
         red = '<span background-color="rgb(251,191,188)">-11.05%</span>'
