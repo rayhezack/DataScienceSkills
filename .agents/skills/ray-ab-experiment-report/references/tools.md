@@ -10,18 +10,14 @@ python3 scripts/run_ab_analysis.py --input-csv 明细.csv --groups V0,V1 --contr
 python3 scripts/report.py check spec.json
 python3 scripts/report.py sheet spec.json --cup cup.csv --name 真实子表名 --output sheet.json
 python3 scripts/report.py cite spec.json --cup cup.csv --body body.xml --output body_filled.xml
-python3 scripts/lint_text.py body.xml
 python3 scripts/report.py trend trend.json --output trend.html
-python3 scripts/verify.py html trend.html
 python3 scripts/trend_read.py trend.json --target D1留存率=0.5
-python3 scripts/verify.py outer body.xml
-python3 scripts/verify.py tables body.xml
-python3 scripts/verify.py marks body.xml cup.csv
+python3 scripts/check.py body.xml cup.csv --ref 参考报告.json --text 冷读稿.txt
 python3 scripts/chart_claims.py actual.json chart_rules.json
 python3 -m unittest discover -s tests -v
 ```
 
-正文由你直接写成飞书 XML：复制[骨架](../assets/report.xml)，逐处替换其中的提示文字，保留标题、引用框、列表和表格的结构；论点不够或多出时增减列表项，不改块的类型和顺序。脚本只负责制表、画图、填数和校验。`verify.py outer` 检查背景、预期、实验配置的结构，可传本地 XML 或飞书导出的 JSON；`verify.py marks` 对照 cup.csv 检查正文底色，漏标、错标、标反都会报错，并列出 cup.csv 里没有的数字供人工核对。`verify.py tables` 检查每条编号论点下面是否有自己的表。这些检查在本地稿和写入后的回读稿上各跑一次。
+正文由你直接写成飞书 XML：复制[骨架](../assets/report.xml)，逐处替换其中的提示文字，保留标题、引用框、列表和表格的结构；论点不够或多出时增减列表项，不改块的类型和顺序。脚本只负责制表、画图、填数和校验。`check.py` 一次跑完开头结构、每条论点有没有自己的表、正文底色、措辞、同一数字重复次数和趋势图，本地 XML 与飞书导出的 JSON 都能传。“问题”要全部改掉，“人工核对”逐条给出结论：cup.csv 里没有的数字回到底稿核对，与参考报告不同的块说明理由。`--text` 导出给冷读者看的纯文本。
 
 ## 输入
 
@@ -48,7 +44,7 @@ python3 -m unittest discover -s tests -v
    - 列表项内嵌子列表（a/b/c）后不能再接正文，飞书会丢弃子列表之后的文字；收尾说明写成独立子项。写入后用正文逐字比对确认。
    - 局部替换列表项和子表时，先回读并核对旧块仍含预期文字，再带 revision-id 替换，防止覆盖用户的并行修改；被替换块的 ID 会变化，下一步重新取 ID。子表列数或合并结构改变时，用 `<sheet type="blank"/>` 替换旧表块生成新子表再写入，不在旧表上覆盖。
    - 需保留原文中的图片或其他资源块时，用两次同父连续区间的 block_replace 夹住它，不整段替换。列表在顶层没有块 ID，区间端点选有 ID 的块。未被替换的块 ID 不变，可连续执行；被替换区间内的块要重新回读取 ID。
-4. 写完回读。verify.py structure ref.json actual.json 比较标题层级、一级标题顺序和表格数，输出需人工核对的业务标题。数量有差异时区分需求变化与漏项，不凑数。verify.py sheet cells.json info.json sheet.json 校验单表，前两份用 +cells-get 和 +sheet-info --include merges,row_heights,col_widths,frozen 的实际输出，第三份用生成的表。verify.py charts actual.json 校验飞书导出的趋势块。若包含无关 HTML，只取本次趋势引用。逐图抽验真实渲染，核对截图与论点相邻。回读稿与本地稿对照，检查旧日期、版本、图文和数字。回读时整数按千分位格式显示为字符串，按格式化值比对；HTML 块从 fetch 结果的 reference_map 取出，与本地文件逐字节比对；着色数字按出现顺序与本地 XML 比对文字和底色。
+4. 写完回读。verify.py structure ref.json actual.json 比较标题层级、一级标题顺序和表格数，输出需人工核对的业务标题。数量有差异时区分需求变化与漏项，不凑数。verify.py sheet cells.json info.json sheet.json 校验单表，前两份用 +cells-get 和 +sheet-info --include merges,row_heights,col_widths,frozen 的实际输出，第三份用生成的表。趋势块由 check.py 校验。若包含无关 HTML，只取本次趋势引用。逐图抽验真实渲染，核对截图与论点相邻。回读稿与本地稿对照，检查旧日期、版本、图文和数字。回读时整数按千分位格式显示为字符串，按格式化值比对；HTML 块从 fetch 结果的 reference_map 取出，与本地文件逐字节比对；着色数字按出现顺序与本地 XML 比对文字和底色。
 
 ## 更新同一实验
 

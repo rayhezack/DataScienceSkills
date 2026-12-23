@@ -183,6 +183,20 @@ def html(text):
     return len(bars)
 
 
+def charts(path):
+    """Check every trend block in a Feishu export; return bars per block."""
+    doc = document(path)
+    blocks = doc["reference_map"]["html5-block"]
+    refs = re.findall(r'<html5-block[^>]*data-ref="([^"]+)"', doc["content"])
+    require(refs and "阴影为" not in doc["content"], "趋势块或读图说明缺失")
+    out = []
+    for ref in refs:
+        v = blocks[ref]
+        text = v.get("data") or (Path(path).parent / v["path"].lstrip("@")).read_text()
+        out.append((ref, html(text)))
+    return out
+
+
 def verify_sheet(c, m, expected=None):
     require(not c.get("has_more"), "读取被截断")
     cells = c["ranges"][0]["cells"]
@@ -290,17 +304,8 @@ if __name__ == "__main__":
             json.loads(Path(paths[2]).read_text()) if len(paths) > 2 else None,
         )
     elif kind == "charts":
-        doc = document(paths[0])
-        blocks = doc["reference_map"]["html5-block"]
-        refs = re.findall(r'<html5-block[^>]*data-ref="([^"]+)"', doc["content"])
-        require(refs and "阴影为" not in doc["content"], "趋势块或读图说明缺失")
-        for ref in refs:
-            v = blocks[ref]
-            text = (
-                v.get("data")
-                or (Path(paths[0]).parent / v["path"].lstrip("@")).read_text()
-            )
-            print(ref, html(text))
+        for ref, n in charts(paths[0]):
+            print(ref, n)
     elif kind == "outer":
         raw = Path(paths[0]).read_text()
         outer(document(paths[0])["content"] if raw.lstrip().startswith("{") else raw)

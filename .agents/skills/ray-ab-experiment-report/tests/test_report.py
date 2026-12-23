@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import check
 import drill_check
 import evidence as ev
 import from_recovery
@@ -205,6 +206,23 @@ class TestReport(unittest.TestCase):
         self.assertEqual(len(lint_text.lint("| 决策 | 首订率下降 12.00% |")), 1)
         self.assertEqual(lint_text.lint("1. **SRM 不通过：**P=0.01。"), [])
         self.assertTrue(any("字" in x[0] for x in lint_text.lint("1. **判断：**" + "很长" * 140)))
+
+    def test_check(self):
+        red = '<span background-color="rgb(251,191,188)">-11.05%</span>'
+        self.assertEqual(check.repeats(red * 2), [])
+        self.assertEqual(len(check.repeats(red * 3)), 1)
+        self.assertEqual(check.repeats(red * 2 + "<h1>附件</h1>" + red), [])
+        text = check.plain('<h2>章</h2><ol><li seq="2"><b>判断：</b>数</li></ol><sheet type="blank"/>')
+        self.assertEqual(text, "章\n2. 判断：数\n[表]\n")
+        problems, _ = check.check("<p>空稿</p>", [])
+        self.assertGreaterEqual(len(problems), 3)
+
+    def test_check_outline(self):
+        body = (HERE.parent / "assets" / "report.xml").read_text()
+        self.assertEqual(check.outline(body)[:3], ["table", "h1", "blockquote"])
+
+    def test_lint_filler(self):
+        self.assertTrue(lint_text.lint("1. **判断：**结果。接下来看留存。"))
 
     def test_drill_check(self):
         for got, want in zip(drill_check.adjust([0.01, 0.04, 0.03, 0.5]), [0.04, 0.16 / 3, 0.16 / 3, 0.5]):
