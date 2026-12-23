@@ -128,6 +128,10 @@ class TestReport(unittest.TestCase):
         self.assertIn("累计 CUPED 估计", text)
         self.assertIn("累计 经典 估计", trend.render(dict(self.t, estimator="经典")))
         self.assertEqual(verify.html(text), 6)
+        self.assertIn('<div class="panels">', text)
+        one = dict(self.t["metrics"][0]); one["series"] = dict(list(one["series"].items())[:1])
+        for n, css in [(1, "panels"), (2, "panels side"), (3, "panels side three")]:
+            self.assertIn(f'<div class="{css}">', trend.render(dict(self.t, metrics=[one] * n)))
         with self.assertRaises(ValueError):
             verify.html(text.replace('class="bar"', 'class="broken"', 1))
         with self.assertRaises(ValueError):
@@ -150,6 +154,15 @@ class TestReport(unittest.TestCase):
         self.assertIn("显著提升", read(line([1.0] * 9, 0.5))["verdict"])
         self.assertIn("样本够用", read(line([0.1] * 9, 0.3), target=0.5)["verdict"])
         self.assertIn("倾向于提升", read(line([0.1] * 9, 0.3), target=0.35)["verdict"])
+
+    def test_tables(self):
+        page = ('<h1>Insights // 核心发现</h1><table><tr><td><ol><li><b>命题</b></li></ol></td></tr></table><h2>章</h2>'
+                '<ol><li seq="1"><b>一：</b>x<ol><li><b>子项</b></li></ol></li></ol><sheet id="a"></sheet>'
+                '<ol><li seq="2"><b>二：</b>x</li></ol>{}<h1>Suggestions // 建议</h1>')
+        verify.tables(page.format("<table><tr></tr></table>"))
+        verify.tables((Path(verify.__file__).parents[1] / "assets/report.xml").read_text())
+        with self.assertRaisesRegex(ValueError, "二："):
+            verify.tables(page.format('<html5-block id="b"></html5-block>'))
 
     def test_marks(self):
         rows = [dict(绝对差="-0.05", 相对差="-0.12", p="0.0001", 备注=""),

@@ -142,6 +142,28 @@ def marks(content, rows):
     return manual
 
 
+def tables(content):
+    """Each numbered point in the analysis chapters is followed by its own table."""
+    start = content.find("Insights // 核心发现<")
+    end = content.find("Suggestions // 建议<")
+    require(0 <= start < end, "找不到核心发现或建议")
+    body = re.sub(r"<table\b.*?</table>", "<grid/>", content[start:end], flags=re.S)
+    body = body[body.find("<h2") :]
+    missing, title, depth = [], None, 0
+    for m in re.finditer(r"<(h2|ol|/ol|sheet|grid|li)\b[^>]*>(?:<b>(.*?)</b>)?", body, flags=re.S):
+        tag = m[1]
+        depth += (tag == "ol") - (tag == "/ol")
+        if tag in ("sheet", "grid"):
+            title = None
+        elif tag == "h2" or (tag == "li" and depth == 1):
+            if title:
+                missing.append(title)
+            title = re.sub(r"<[^>]+>", "", m[2] or "") if tag == "li" else None
+    if title:
+        missing.append(title)
+    require(not missing, "论点下没有结果表：" + "；".join(missing))
+
+
 def html(text):
     require(
         "<polygon" not in text
@@ -282,6 +304,9 @@ if __name__ == "__main__":
     elif kind == "outer":
         raw = Path(paths[0]).read_text()
         outer(document(paths[0])["content"] if raw.lstrip().startswith("{") else raw)
+    elif kind == "tables":
+        raw = Path(paths[0]).read_text()
+        tables(document(paths[0])["content"] if raw.lstrip().startswith("{") else raw)
     elif kind == "marks":
         raw = Path(paths[0]).read_text()
         body = document(paths[0])["content"] if raw.lstrip().startswith("{") else raw
@@ -290,5 +315,5 @@ if __name__ == "__main__":
     elif kind == "html":
         print(html(Path(paths[0]).read_text()))
     else:
-        raise SystemExit("structure|outer|marks|sheet|charts|html")
+        raise SystemExit("structure|outer|tables|marks|sheet|charts|html")
     print("PASS")

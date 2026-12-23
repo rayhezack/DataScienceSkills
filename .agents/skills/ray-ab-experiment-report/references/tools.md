@@ -15,12 +15,13 @@ python3 scripts/report.py trend trend.json --output trend.html
 python3 scripts/verify.py html trend.html
 python3 scripts/trend_read.py trend.json --target D1留存率=0.5
 python3 scripts/verify.py outer body.xml
+python3 scripts/verify.py tables body.xml
 python3 scripts/verify.py marks body.xml cup.csv
 python3 scripts/chart_claims.py actual.json chart_rules.json
 python3 -m unittest discover -s tests -v
 ```
 
-正文由你直接写成飞书 XML：复制[骨架](../assets/report.xml)，逐处替换其中的提示文字，保留标题、引用框、列表和表格的结构；论点不够或多出时增减列表项，不改块的类型和顺序。脚本只负责制表、画图、填数和校验。`verify.py outer` 检查背景、预期、实验配置的结构，可传本地 XML 或飞书导出的 JSON；`verify.py marks` 对照 cup.csv 检查正文底色，漏标、错标、标反都会报错，并列出 cup.csv 里没有的数字供人工核对。两个检查在本地稿和写入后的回读稿上各跑一次。
+正文由你直接写成飞书 XML：复制[骨架](../assets/report.xml)，逐处替换其中的提示文字，保留标题、引用框、列表和表格的结构；论点不够或多出时增减列表项，不改块的类型和顺序。脚本只负责制表、画图、填数和校验。`verify.py outer` 检查背景、预期、实验配置的结构，可传本地 XML 或飞书导出的 JSON；`verify.py marks` 对照 cup.csv 检查正文底色，漏标、错标、标反都会报错，并列出 cup.csv 里没有的数字供人工核对。`verify.py tables` 检查每条编号论点下面是否有自己的表。这些检查在本地稿和写入后的回读稿上各跑一次。
 
 ## 输入
 

@@ -71,6 +71,10 @@ def render(spec):
         require(m["series"], "趋势缺比较组")
         panels.append(chart(m["label"], m["unit"], m["series"], dates))
     require(panels, "缺趋势指标")
+    # several single-arm metrics sit side by side; multi-arm metrics already do so by arm
+    side = ""
+    if len(panels) > 1 and all(len(m["series"]) == 1 for m in spec["metrics"]):
+        side = " side" + (" three" if len(panels) % 3 == 0 else "")
     html = Template((ASSETS / "trend.html").read_text()).substitute(
         title=escape(
             "、".join(m["label"] for m in spec["metrics"])
@@ -79,6 +83,7 @@ def render(spec):
         scope=escape(spec["scope"]),
         period=dates[0] + " – " + dates[-1],
         panels="".join(panels),
+        side=side,
         last=len(dates) - 1,
         estimator=escape(spec.get("estimator", "CUPED")),
     )
