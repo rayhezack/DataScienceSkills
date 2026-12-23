@@ -1,0 +1,35 @@
+{
+  "rankdir": "LR",
+  "nodes": [
+    {"id": "p1", "text": "路径 ①\n购物车 → 去结算\n结算页", "kind": "entry"},
+    {"id": "p2", "text": "路径 ②\n商品页 → 立即购买\n结算页", "kind": "entry"},
+    {"id": "d1", "text": "1 点返回\n没下过单且有券可发？", "kind": "check", "shape": "diamond", "width": 200},
+    {"id": "off", "text": "按线上逻辑关闭", "kind": "online", "width": 150},
+    {"id": "full", "text": "2 完整弹窗\n开始 30 分钟倒计时", "kind": "step"},
+    {"id": "sub", "text": "3 领券校验", "kind": "check", "width": 150},
+    {"id": "retry", "text": "超时：原地重试", "kind": "online", "width": 160},
+    {"id": "invalid", "text": "券已失效\n未扣款，关闭", "kind": "stop", "width": 150},
+    {"id": "pay", "text": "4 用券后的结算页", "kind": "step", "width": 160},
+    {"id": "ok", "text": "5 下单成功", "kind": "ok", "width": 140},
+    {"id": "fail", "text": "6 支付失败\n提示原因，可重试", "kind": "stop", "width": 160},
+    {"id": "back", "text": "7 回到原页面\n悬浮胶囊，不再自动弹", "kind": "step"},
+    {"id": "exp", "text": "8 券过期", "kind": "stop", "width": 140}
+  ],
+  "edges": [
+    ["p1", "d1", "返回"],
+    ["p2", "d1", "返回"],
+    ["d1", "off", "否 / V0"],
+    ["d1", "full", "是，首次"],
+    ["full", "sub", "领券"],
+    ["full", "back", "不用了"],
+    ["sub", "pay", "通过"],
+    ["sub", "retry", "超时"],
+    ["retry", "sub", "重试"],
+    ["sub", "invalid", "资格变更"],
+    ["pay", "ok", "支付成功"],
+    ["pay", "fail", "支付失败"],
+    ["back", "pay", "点悬浮胶囊"],
+    ["pay", "back", "再次返回"],
+    ["back", "exp", "30 分钟到"]
+  ]
+}

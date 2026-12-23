@@ -1,34 +1,55 @@
 # DataScienceSkills
 
-AB 实验回收 skill：提供分析框架、统计方法和报告结构。先把结果整理成论证图给你确认，再写回收报告。
+数据分析和产品文档 skill：提供分析框架、统计方法和文档结构。
 
-**它不带任何数仓连接、飞书账号或密钥。** 取数和写飞书都用你自己的工具和权限。
+**不带任何数仓连接、飞书账号或密钥。** 取数和写飞书都用你自己的工具和权限。仓库里的案例和数字全部虚构，只用来示范写法。
 
-仓库里的案例和数字全部虚构，只用来示范写法。
+## 有哪些 skill
+
+| 插件 | skill | 什么时候用 |
+|---|---|---|
+| `ab` AB 实验 | `ray-ab-experiment-report` | 回收随机分组的实验：从论证图到回收报告 |
+| `ab` AB 实验 | `maxcompute-ab-analysis` | 只做 SRM 和 CUPED 检验：输入明细 CSV，输出 Markdown。通常由上一个 skill 调用 |
+| `analysis` 业务分析 | `ray-data-analysis-report` | 没有随机分组的分析：该不该做、指标为什么变、几个方案选哪个、前后对比 |
+| `prd` 产品文档 | `ray-prd-writing` | 写、改、精简 PRD，打磨交互步骤表 |
 
 ## 安装
 
-**Claude Code**，在终端依次运行：
+**Claude Code**，先添加一次仓库：
 
 ```bash
 claude plugin marketplace add rayhezack/DataScienceSkills
 ```
 
+再按需要安装，三个插件互相独立：
+
 ```bash
 claude plugin install ab@pollo-ds
 ```
 
-**Codex 等其他工具**：
+```bash
+claude plugin install analysis@pollo-ds
+```
 
 ```bash
-npx skills add rayhezack/DataScienceSkills -g -s ray-ab-experiment-report -s maxcompute-ab-analysis
+claude plugin install prd@pollo-ds
+```
+
+**Codex 等其他工具**，`-s` 后面写要装的 skill：
+
+```bash
+npx skills add rayhezack/DataScienceSkills -g -s ray-ab-experiment-report -s maxcompute-ab-analysis -s ray-data-analysis-report -s ray-prd-writing
 ```
 
 装完重新打开工具，新开一个对话。
 
 ## 使用
 
-Claude Code 输入 `/ab:ray-ab-experiment-report`，Codex 输入 `$ray-ab-experiment-report`，后面写需求：
+Claude Code 输入 `/插件名:skill 名`，例如 `/prd:ray-prd-writing`；Codex 输入 `$skill 名`。后面写需求。
+
+想让 AI 直接读写飞书，需先装好并登录自己的飞书工具，例如 `npx @larksuite/cli@latest install`。没有也能用，文档会存成本地文件。
+
+### AB 实验回收
 
 > 回收「XX 实验」，设计文档见附件，数据在 detail.csv，截至 2026-12-20。先给我论证图，确认后再写正文。
 
@@ -40,14 +61,19 @@ Claude Code 输入 `/ab:ray-ab-experiment-report`，Codex 输入 `$ray-ab-experi
 
 明细 CSV 每个用户一行：`group_name`、`user_id`、`entry_date`、各指标，以及进组前的同名历史指标 `pre_指标`（用于 CUPED，没有就改用经典检验）。
 
-想让 AI 直接读写飞书，需先装好并登录自己的飞书工具，例如 `npx @larksuite/cli@latest install`。没有也能用，报告会存成本地文件。
+### 业务分析报告
 
-- `ray-ab-experiment-report`：完整回收，从论证图到报告。
-- `maxcompute-ab-analysis`：只做检验，输入明细 CSV，输出 Markdown。通常由上一个 skill 调用。
+> 次月复购率从 41% 降到 36%，数据在 repurchase.csv，帮我写诊断报告。先看思路。
+
+### PRD
+
+> 按这份分析写一份「退出结算送券」的 PRD，线上截图见附件。
+
+新 PRD 会先给你五句话和一张用户类型表，你改定后再写正文。改已有 PRD 时直接原地改。
 
 ## 更新
 
-Claude Code 依次运行：
+Claude Code 先更新仓库，再更新装过的插件：
 
 ```bash
 claude plugin marketplace update pollo-ds
@@ -57,7 +83,7 @@ claude plugin marketplace update pollo-ds
 claude plugin update ab@pollo-ds
 ```
 
-Codex 等：重跑一次安装命令。
+`analysis`、`prd` 同理。Codex 等：重跑一次安装命令。
 
 ## 常见问题
 
@@ -67,4 +93,24 @@ Codex 等：重跑一次安装命令。
 
 ## 维护
 
-skill 都在 `.agents/skills/`，`.claude-plugin/marketplace.json` 是 Claude Code 的安装清单，推到 `main` 后同事更新即生效。仓库是公开的，不要写入真实实验数据、个人路径、账号、数仓连接或飞书链接。
+推到 `main` 后同事更新即生效。仓库是公开的，不要写入真实实验数据、个人路径、账号、数仓连接或飞书链接。
+
+- `.agents/skills/`：所有 skill 平铺在这里，目录名等于 skill 名。
+- `.claude-plugin/marketplace.json`：Claude Code 的安装清单，一个用途一个插件，每个 skill 只列一次。
+- `tools/skills.py`：检查和同步，每次推送由 CI 自动检查。
+
+**新增 skill：** 放进 `.agents/skills/`，补 `agents/openai.yaml`，写进安装清单和上面的表，然后检查：
+
+```bash
+python3 tools/skills.py check
+```
+
+检查能发现文档 token、个人路径、密钥这类有固定格式的内部信息，**认不出真实业务数字**，样例要自己换成虚构的。
+
+**从本地版同步**（`ray-prd-writing`、`ray-data-analysis-report`）：
+
+```bash
+python3 tools/skills.py sync ray-prd-writing ~/.claude/skills/ray-prd-writing
+```
+
+两边相同的文件直接复制；样例和措辞不同的文件只列出来，由人对照合并，避免把内部内容带进来。

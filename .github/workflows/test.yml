@@ -8,7 +8,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python tools/skills.py check
       - run: pip install -r .agents/skills/maxcompute-ab-analysis/scripts/requirements.txt
       - run: python -m unittest discover -s .agents/skills/ray-ab-experiment-report/tests
       - run: python -m unittest test_cumulative_trend
         working-directory: .agents/skills/maxcompute-ab-analysis/scripts
+      - run: python scripts/render_block.py trend assets/examples/trend.json "$RUNNER_TEMP/trend.html"
+        working-directory: .agents/skills/ray-data-analysis-report
+      - run: |
+          python scripts/prd_stats.py references/doc-skeleton.xml
+          node scripts/flow_board.cjs references/flow-spec-example.json "$RUNNER_TEMP/flow.json"
+        working-directory: .agents/skills/ray-prd-writing

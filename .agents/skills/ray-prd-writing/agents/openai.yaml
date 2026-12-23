@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ray PRD 写作"
+  short_description: "按固定结构撰写、精简和打磨产品 PRD"
+  default_prompt: "用 $ray-prd-writing 写这份 PRD：先给我五句话和用户类型表，确认后再写正文。"
