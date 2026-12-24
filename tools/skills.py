@@ -3,6 +3,7 @@
 python3 tools/skills.py check                       结构、清单、链接、内部信息，CI 每次推送都跑
 python3 tools/skills.py sync <skill 名> <本地目录>   只复制两边相同的文件；KEEP 里的是公开版措辞，列出来手工合并
 """
+import hashlib
 import json
 import re
 import shutil
@@ -18,10 +19,12 @@ KEEP = {
                         "references/writing-guide.md"},
     "ray-data-analysis-report": {"references/indicator-interpretation.md", "references/ray-argument-patterns.md"},
 }
-PRIVATE = re.compile(r"(?i:\bpollo|mc_prd|cnb\.cool|(?:feishu\.cn|larksuite\.com)/(?:docx|wiki|base|sheets)/\w)"
-                     r"|/Users/\w|~/\.(?:claude|codex)/"
+PRIVATE = re.compile(r"(?i:(?:feishu\.cn|larksuite\.com)/(?:docx|wiki|base|sheets)/\w)"
+                     r"|/Users/\w"
                      r"|\b(?=\w*\d)(?=\w*[a-z])(?=\w*[A-Z])[A-Za-z0-9]{27}\b"  # 飞书文档 token
                      r"|\bou_[0-9a-f]{16,}|\bLTAI\w{12,}|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}")
+# 不能出现的内部名称，只存小写后 sha256 的前 16 位，避免名称本身写进公开仓库。
+SECRET_WORDS = {"359ee8d482d3cac0", "da6b6f641eb51874", "c2d64a5b584d35d7"}
 SKIP = {".DS_Store", "__pycache__", ".git", ".gitignore"}
 
 
@@ -30,12 +33,22 @@ def files(root):
 
 
 def leaks(root):
-    return [f"{p.relative_to(ROOT)}：疑似内部信息 {m[0]}" for p in files(root)
-            for m in PRIVATE.finditer(p.read_text(errors="ignore"))]
+    bad = []
+    for p in files(root):
+        text = p.read_text(errors="ignore")
+        named = f"{p.relative_to(root).as_posix()}\n{text}"
+        words = {w.lower() for w in re.findall(r"[A-Z]?[a-z]+|[A-Z]+", named)}
+        words |= set(re.findall(r"(?=\b([a-z]+[_.][a-z]+))", named.lower()))
+        found = [m[0] for m in PRIVATE.finditer(text)]
+        found += sorted(w for w in words if hashlib.sha256(w.encode()).hexdigest()[:16] in SECRET_WORDS)
+        if SKILLS in p.parents:  # README 要写本地路径，skill 里不能写死
+            found += re.findall(r"~/\.(?:claude|codex)/", text)
+        bad += [f"{p.relative_to(ROOT)}：疑似内部信息 {x}" for x in found]
+    return bad
 
 
 def check():
-    bad, names = leaks(SKILLS), sorted(p.name for p in SKILLS.iterdir() if p.is_dir())
+    bad, names = leaks(ROOT), sorted(p.name for p in SKILLS.iterdir() if p.is_dir())
     plugins = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]
     listed = sorted(Path(s).name for p in plugins for s in p["skills"])
     if listed != names:
