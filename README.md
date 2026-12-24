@@ -24,15 +24,15 @@ claude plugin marketplace add rayhezack/DataScienceSkills
 再按需要安装，三个插件互相独立：
 
 ```bash
-claude plugin install ab@pollo-ds
+claude plugin install ab@ray-ds
 ```
 
 ```bash
-claude plugin install analysis@pollo-ds
+claude plugin install analysis@ray-ds
 ```
 
 ```bash
-claude plugin install prd@pollo-ds
+claude plugin install prd@ray-ds
 ```
 
 **Codex 等其他工具**，`-s` 后面写要装的 skill：
@@ -76,11 +76,11 @@ Claude Code 输入 `/插件名:skill 名`，例如 `/prd:ray-prd-writing`；Code
 Claude Code 先更新仓库，再更新装过的插件：
 
 ```bash
-claude plugin marketplace update pollo-ds
+claude plugin marketplace update ray-ds
 ```
 
 ```bash
-claude plugin update ab@pollo-ds
+claude plugin update ab@ray-ds
 ```
 
 `analysis`、`prd` 同理。Codex 等：重跑一次安装命令。
