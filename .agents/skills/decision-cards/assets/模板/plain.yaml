@@ -1,0 +1,11 @@
+- id: q1
+  kind: plain   # 没有题目和 SQL 的取舍
+  q: 待填？
+  wrong: 待填
+  # why_plain: 看的人会纳闷为什么没有题目和 SQL 时，写一句
+  facts: {heads: [事实, 数字, 来源], rows: [[待填, 待填, 待填]]}
+  advise: 待填
+  change:
+  - {where: 待填, before: 待填, after: 待填}
+  impact: 待填
+  wait: 待填

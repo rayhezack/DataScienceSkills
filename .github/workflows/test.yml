@@ -19,3 +19,9 @@ jobs:
           python scripts/prd_stats.py references/doc-skeleton.xml
           node scripts/flow_board.cjs references/flow-spec-example.json "$RUNNER_TEMP/flow.json"
         working-directory: .agents/skills/ray-prd-writing
+      - run: |
+          pip install -r requirements.txt
+          python -m unittest discover -s tests
+          python scripts/cards.py build examples/卡片_demo.yaml
+          node --check assets/cards.js
+        working-directory: .agents/skills/decision-cards

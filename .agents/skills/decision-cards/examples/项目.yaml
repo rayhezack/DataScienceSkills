@@ -1,0 +1,6 @@
+# 拍板卡从哪里取材料。路径都相对本文件所在目录。
+records: 评测记录/{round}/{id}.json
+ref_card: 题卡.md
+ref_sql: sql/{id}.sql
+metrics: 指标卡.yaml
+sealed: [盲测, blind, private]

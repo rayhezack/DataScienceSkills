@@ -1,0 +1,9 @@
+- id: q1
+  kind: group   # 一组相近的指标，一起加说明
+  q: 待填？
+  wrong: 待填
+  members:
+  - {id: 待填, big: 待填, basis: 待填, mix: 待填}   # big 是同一天的实跑数
+  ask: [[待填, 待填]]   # [同事这样问, 应该用哪个编号]
+  impact: 待填
+  wait: 待填

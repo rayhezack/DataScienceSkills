@@ -1,0 +1,14 @@
+{
+ "question": "2026-03-12 送餐准时率是多少？",
+ "answer_text": "**2026-03-12 送餐准时率是 99.00%。**\n\n| 有单的骑手 | 至少准时 1 单的骑手 | 准时率 |\n|---:|---:|---:|\n| 800 | 792 | 99.00% |\n\n口径：当天有单的骑手里，至少准时送达 1 单的比例。",
+ "sql_calls": [
+  {
+   "status": "failed",
+   "sql": "SELECT on_time_rate FROM demo.delivery_daily"
+  },
+  {
+   "status": "succeeded",
+   "sql": "SELECT COUNT(DISTINCT rider_id) AS riders,\n       COUNT(DISTINCT IF(is_on_time = 1, rider_id, NULL)) AS on_time_riders\nFROM demo.delivery_orders\nWHERE dt = '20260312'"
+  }
+ ]
+}

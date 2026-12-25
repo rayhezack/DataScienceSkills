@@ -1,0 +1,5 @@
+# 一张卡只问一件事。字段说明见 decision-cards skill 的 references/fields.md，填好的样子见它的 examples/。
+title: 待填
+batch: "{batch}"
+when: 待填   # 数是哪天跑的、哪天的数据
+cards:

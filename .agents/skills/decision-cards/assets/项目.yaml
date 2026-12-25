@@ -1,0 +1,7 @@
+# 拍板卡从哪里取材料。路径都相对本文件所在目录；用不到的删掉。
+# records: ../../评测/runs/{round}/runs/{id}__r0.json     评测记录，要有 question、answer_text、sql_calls
+# ref_card: ../题卡/题卡.md                               参考答案，按“### 题号”分节，表里有“标准答案”一行
+# ref_sql: ../题卡/sql/{id}.sql                           参考 SQL
+# metrics: ../../知识库/L2_metrics/*.yaml                 指标卡，group 卡里的编号会自动换成名字
+# agent: Codex                                          提交按钮上写“交给谁”，默认 Claude
+sealed: [盲测, blind, private]   # 路径里带这些字的一律不读

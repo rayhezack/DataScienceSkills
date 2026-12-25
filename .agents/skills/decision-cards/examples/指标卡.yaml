@@ -1,0 +1,5 @@
+metrics:
+- {id: M-DLV-001, name: 订单准时率, definition: 当天送达的订单里，在承诺时间内送到的比例。, expr: SUM(is_on_time) / COUNT(*), table: demo.delivery_orders}
+- {id: M-DLV-002, name: 骑手准时率, definition: 当天有单的骑手里，至少准时送达 1 单的比例。, expr: "COUNT(DISTINCT IF(is_on_time = 1, rider_id, NULL)) / COUNT(DISTINCT rider_id)", table: demo.delivery_orders}
+- {id: M-DLV-003, name: 送达时长, definition: 从接单到送达的分钟数，中位数。, expr: "MEDIAN(delivered_at - accepted_at)", table: demo.delivery_orders}
+- {id: M-DLV-004, name: 等餐时长, definition: 从骑手到店到取到餐的分钟数，中位数。, expr: "MEDIAN(picked_at - arrived_at)", table: demo.delivery_orders}

@@ -1,0 +1,19 @@
+- id: q1
+  kind: full   # 有题目、有模型回答
+  q: 待填？
+  wrong: 待填   # 现在怎么了，两句以内，带真实数字
+  # pic: 配图四选一，见 references/fields.md
+  model: {round: 待填, id: 待填, who: 待填}   # 没有评测记录时改成 {who, answer, sql}，并加一行 question
+  ref: {card: 待填}                            # 没有题卡时改成 {text, sql, source}
+  compare:
+    heads: [要答的内容, 模型答的, 正确答案, 对吗]
+    rows:
+    - [待填, 待填, 待填, 对]   # 最后一格只写 对、错、漏了、对不上
+  diff: 待填
+  sqldiff: 待填
+  advise: 待填
+  change:
+  - {where: 待填, before: 待填, after: 待填}   # after 写最终要落地的原文
+  impact: 待填
+  wait: 待填
+  proof: 待填

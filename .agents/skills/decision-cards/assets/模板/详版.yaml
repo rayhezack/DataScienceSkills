@@ -1,0 +1,18 @@
+  # 以下是详版：改口径、改规则用
+  short: 待填   # 一句话建议：先说选什么，再说为什么
+  glance:
+    scale: {big: 待填, say: 待填}   # 影响多大
+    sure: {big: 待填, say: 待填}    # 把握多大
+    undo: {big: 待填, say: 待填}    # 选错能改吗
+    due: {big: 待填, say: 待填}     # 什么时候要定
+  history:   # 从最早写到今天为什么又要定
+  - [待填, 待填, 待填]
+  # trend: 有一段时间的数就加走势图，见 references/fields.md
+  against: [待填]   # 什么情况下我的建议是错的
+  known: [待填]
+  unknown: [待填]   # 写清是查不到，还是没查
+  after:   # 谁去改、怎么验证、怎么告诉用的人、怎么退回去
+  - [待填, 待填, 待填]
+  options:   # 2 到 4 个，只有一个 best；answer 用同一个问题写每种选法下别人会看到什么
+  - {t: 待填, best: true, then: 待填, answer: 待填, good: 待填, cost: 待填}
+  - {t: 待填, then: 待填, answer: 待填, good: 待填, cost: 待填}

@@ -12,6 +12,7 @@
 | `ab` AB 实验 | `maxcompute-ab-analysis` | 只做 SRM 和 CUPED 检验：输入明细 CSV，输出 Markdown。通常由上一个 skill 调用 |
 | `analysis` 业务分析 | `ray-data-analysis-report` | 没有随机分组的分析：该不该做、指标为什么变、几个方案选哪个、前后对比 |
 | `prd` 产品文档 | `ray-prd-writing` | 写、改、精简 PRD，打磨交互步骤表 |
+| `decision` 拍板卡 | `decision-cards` | 有事要人拿主意：做成选择题网页，材料齐全，点选后存回本机 |
 
 ## 安装
 
@@ -21,7 +22,7 @@
 claude plugin marketplace add rayhezack/DataScienceSkills
 ```
 
-再按需要安装，三个插件互相独立：
+再按需要安装，四个插件互相独立：
 
 ```bash
 claude plugin install ab@ray-ds
@@ -35,10 +36,14 @@ claude plugin install analysis@ray-ds
 claude plugin install prd@ray-ds
 ```
 
+```bash
+claude plugin install decision@ray-ds
+```
+
 **Codex 等其他工具**，`-s` 后面写要装的 skill：
 
 ```bash
-npx skills add rayhezack/DataScienceSkills -g -s ray-ab-experiment-report -s maxcompute-ab-analysis -s ray-data-analysis-report -s ray-prd-writing
+npx skills add rayhezack/DataScienceSkills -g -s ray-ab-experiment-report -s maxcompute-ab-analysis -s ray-data-analysis-report -s ray-prd-writing -s decision-cards
 ```
 
 装完重新打开工具，新开一个对话。
@@ -71,6 +76,24 @@ Claude Code 输入 `/插件名:skill 名`，例如 `/prd:ray-prd-writing`；Code
 
 新 PRD 会先给你五句话和一张用户类型表，你改定后再写正文。改已有 PRD 时直接原地改。
 
+### 拍板卡
+
+> 有人只问“准时率”，库里有按订单、按骑手两种，默认给哪个？做成拍板卡给我选。
+
+AI 会先查以前定没定过，再出卡，在本机打开网页给你选。一张卡只问一件事：先给建议和概况（影响多大、把握多大、选错能不能改、什么时候要定），往下是依据、选项对比、反面理由和定了以后怎么办。小事用简版。
+
+想先看样子，在 `.agents/skills/decision-cards` 目录里依次运行，再打开 http://localhost:8793/pai/ ：
+
+```bash
+python3 scripts/cards.py build examples/卡片_demo.yaml
+```
+
+```bash
+python3 scripts/cards.py serve examples
+```
+
+需要 Python 3.9 以上，缺库时 `pip install -r requirements.txt`。页面只在本机能打开。
+
 ## 更新
 
 Claude Code 先更新仓库，再更新装过的插件：
@@ -83,7 +106,7 @@ claude plugin marketplace update ray-ds
 claude plugin update ab@ray-ds
 ```
 
-`analysis`、`prd` 同理。Codex 等：重跑一次安装命令。
+`analysis`、`prd`、`decision` 同理。Codex 等：重跑一次安装命令。
 
 ## 常见问题
 
@@ -107,7 +130,7 @@ python3 tools/skills.py check
 
 检查能发现文档 token、个人路径、密钥这类有固定格式的内部信息，**认不出真实业务数字**，样例要自己换成虚构的。
 
-**从本地版同步**（`ray-prd-writing`、`ray-data-analysis-report`）：
+**从本地版同步**（`ray-prd-writing`、`ray-data-analysis-report`、`decision-cards`）：
 
 ```bash
 python3 tools/skills.py sync ray-prd-writing ~/.claude/skills/ray-prd-writing
