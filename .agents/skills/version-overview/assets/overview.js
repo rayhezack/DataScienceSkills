@@ -1,0 +1,3 @@
+// 直接双击打开网页时没有服务，链接改指旁边的文件
+if (location.protocol === 'file:') document.querySelectorAll('[data-file]').forEach(a => a.setAttribute('href', a.dataset.file));
+(()=>{const t=document.getElementById('ev-tip');const show=e=>{const x=e.target.closest('.ev-grid>span');if(!x){t.hidden=true;return}t.textContent=x.dataset.t;t.hidden=false;const r=x.getBoundingClientRect();t.style.left=Math.max(8,Math.min(r.left,innerWidth-t.offsetWidth-8))+'px';t.style.top=(r.bottom+t.offsetHeight+8>innerHeight?r.top-t.offsetHeight-6:r.bottom+6)+'px'};for(const k of ['mouseover','focusin','click'])document.addEventListener(k,show);addEventListener('scroll',()=>t.hidden=true)})()

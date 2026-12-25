@@ -1,0 +1,8 @@
+# 盲测题只用题号对成绩，题目不上页面。真项目里这个目录要封存，改东西的人不看。
+cases:
+- {id: 盲-1, question: （封存）}
+- {id: 盲-2, question: （封存）}
+- {id: 盲-3, question: （封存）}
+- {id: 盲-4, question: （封存）}
+- {id: 盲-5, question: （封存）}
+- {id: 盲-6, question: （封存）}

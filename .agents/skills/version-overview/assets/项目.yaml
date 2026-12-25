@@ -1,0 +1,7 @@
+# 总览从哪里读东西。路径相对本文件所在目录。
+title: 待填 建设总览
+cards_dir: ../要你拍板              # 拍板卡目录（decision-cards skill）
+records_dir: ../建设经验/版本记录    # 每版一份 <版本>.md
+docs_dir: ..                       # eval 里的 doc、blind_dir 从这里算起
+root: ../..                        # eval 里的 runs 从这里算起
+map_note: 从上往下是主线，旁边几块管着全程。   # 框架图上面的一句说明

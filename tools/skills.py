@@ -18,7 +18,8 @@ KEEP = {
                         "references/flowchart-board.md", "references/interaction-spec.md", "references/quality-gates.md",
                         "references/writing-guide.md"},
     "ray-data-analysis-report": {"references/indicator-interpretation.md", "references/ray-argument-patterns.md"},
-    "decision-cards": set(),   # 本地版和公开版完全一样
+    "decision-cards": set(),   # 这两个本地版和公开版完全一样
+    "version-overview": set(),
 }
 PRIVATE = re.compile(r"(?i:(?:feishu\.cn|larksuite\.com)/(?:docx|wiki|base|sheets)/\w)"
                      r"|/Users/\w"

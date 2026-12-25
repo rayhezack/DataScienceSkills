@@ -29,10 +29,10 @@
     },
     {
       "name": "decision",
-      "description": "拍板卡：把要人拿主意的事做成选择题网页，建议、依据、反面理由和后果都写全，点选后存回本机",
+      "description": "拍板卡：把要人拿主意的事做成选择题网页，点选后存回本机；建设总览：每个版本一页，框架、计划、进度、成绩和风险",
       "source": "./",
       "strict": false,
-      "skills": ["./.agents/skills/decision-cards"]
+      "skills": ["./.agents/skills/decision-cards", "./.agents/skills/version-overview"]
     }
   ]
 }

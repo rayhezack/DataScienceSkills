@@ -25,3 +25,8 @@ jobs:
           python scripts/cards.py build examples/卡片_demo.yaml
           node --check assets/cards.js
         working-directory: .agents/skills/decision-cards
+      - run: |
+          python -m unittest discover -s tests
+          python scripts/overview.py build examples
+          node --check assets/overview.js
+        working-directory: .agents/skills/version-overview

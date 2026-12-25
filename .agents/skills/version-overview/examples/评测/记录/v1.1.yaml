@@ -1,0 +1,12 @@
+ref: b7e21c4
+results:
+  配送-1: {votes: [true, true, true], sec: 61, cmds: 4}
+  配送-2: {votes: [true, true, true], sec: 50, cmds: 3}
+  配送-3: {votes: [true, true, true], sec: 57, cmds: 4}
+  配送-4: {votes: [false, false, true], why: 分母用错, sec: 72, cmds: 6}
+  订单-1: {votes: [true, true, true], sec: 38, cmds: 3}
+  订单-2: {votes: [true, true, true], sec: 47, cmds: 3}
+  订单-3: {votes: [true, true, true], sec: 55, cmds: 4}
+  商家-1: {votes: [true, true, true], sec: 41, cmds: 3}
+  商家-2: {votes: [true, true, true], sec: 49, cmds: 4}
+  商家-3: {votes: [false, false, true], why: 顺序和标准答案不同, sec: 68, cmds: 5}

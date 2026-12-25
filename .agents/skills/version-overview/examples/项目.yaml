@@ -1,0 +1,7 @@
+# 总览从哪里读东西。路径相对本文件所在目录。
+title: 查数机器人 建设总览
+cards_dir: 拍板卡
+records_dir: 版本记录
+docs_dir: 评测
+root: .
+map_note: 从上往下是一个问题走过的路，旁边两块管着全程。

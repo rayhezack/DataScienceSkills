@@ -550,19 +550,28 @@ def serve(cards_dir, overview, port):
     def newest_batch():
         """最新一批没选完的；都选完了就给最新一批。"""
         decks = [Deck(p) for p in sorted(cards_dir.glob("卡片_*.yaml"), reverse=True)]
-        decks = [d for d in decks if (cards_dir / f"{d.batch}.html").exists()]
         return next((d.batch for d in decks if not result(d)[1]), decks[0].batch if decks else None)
 
+    def cards_page(batch, back=None):
+        """还没 build 过的批次先补一页；写得不合格就说清楚，不给空页。"""
+        src, page = cards_dir / f"卡片_{batch}.yaml", cards_dir / f"{batch}.html"
+        if batch and src.exists() and not page.exists():
+            r = subprocess.run([sys.executable, __file__, "build", str(src)], capture_output=True, text=True, encoding="utf-8")
+            if r.returncode:
+                return f"<p>这批卡片还没写好：{e(r.stderr.strip())}</p>".encode()
+        return saved_page(cards_dir, batch, back)
+
     def overview_page(version):
-        """总览超过 50 秒就先重做；做不出来就给旧页，并在页面上写明。"""
+        """总览超过 50 秒就先重做；旧版本只在改过以后重做。做不出来就给旧页，并在页面上写明。"""
         names = sorted((p.stem for p in (overview / "版本").glob("V*.yaml")), key=order)
         version = version or (names[-1] if names else None)
         if version not in names:
             return None
         page, err = overview / f"{version}.html", ""
         with lock:
-            if version == names[-1] and (not page.exists() or time.time() - page.stat().st_mtime > 50):
-                r = subprocess.run([sys.executable, str(OVERVIEW), "build", str(overview), version], capture_output=True, text=True)
+            at = page.stat().st_mtime if page.exists() else 0
+            if at < (overview / "版本" / f"{version}.yaml").stat().st_mtime or version == names[-1] and time.time() - at > 50:
+                r = subprocess.run([sys.executable, str(OVERVIEW), "build", str(overview), version], capture_output=True, text=True, encoding="utf-8")
                 err = (r.stderr.strip() or r.stdout.strip()).splitlines()[-1] if r.returncode else ""
         if not page.exists():
             return f"<p>总览没生成：{e(err)}</p>".encode()
@@ -587,11 +596,11 @@ def serve(cards_dir, overview, port):
                 return self.reply(403, b"no")
             path, body = self.path.split("?")[0], None
             if m := re.fullmatch(r"/pai/([0-9A-Za-z_]{0,40})", path):
-                body = saved_page(cards_dir, m[1] or newest_batch(), overview)
+                body = cards_page(m[1] or newest_batch(), overview)
             elif overview and (m := re.fullmatch(r"/(V[0-9.]+)?", path)):
                 body = overview_page(m[1])
             elif path == "/" and newest_batch():
-                body = saved_page(cards_dir, newest_batch())
+                body = cards_page(newest_batch())
             self.reply(200, body, "text/html") if body else self.reply(404, "没有这一页".encode())
 
         def do_POST(self):

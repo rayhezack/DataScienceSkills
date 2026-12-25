@@ -1,0 +1,4 @@
+interface:
+  display_name: "建设总览"
+  short_description: "每个版本一页的总览：框架、计划、进度、成绩、要人定的事和风险"
+  default_prompt: "用 $version-overview 给这个项目建一页建设总览：先看现状和记录，再填框架、计划和风险，打开给我看。"

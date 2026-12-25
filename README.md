@@ -12,7 +12,8 @@
 | `ab` AB 实验 | `maxcompute-ab-analysis` | 只做 SRM 和 CUPED 检验：输入明细 CSV，输出 Markdown。通常由上一个 skill 调用 |
 | `analysis` 业务分析 | `ray-data-analysis-report` | 没有随机分组的分析：该不该做、指标为什么变、几个方案选哪个、前后对比 |
 | `prd` 产品文档 | `ray-prd-writing` | 写、改、精简 PRD，打磨交互步骤表 |
-| `decision` 拍板卡 | `decision-cards` | 有事要人拿主意：做成选择题网页，材料齐全，点选后存回本机 |
+| `decision` 拍板和总览 | `decision-cards` | 有事要人拿主意：做成选择题网页，材料齐全，点选后存回本机 |
+| `decision` 拍板和总览 | `version-overview` | 每个版本一页的建设总览：框架、计划、进度、成绩、要人定的事和风险 |
 
 ## 安装
 
@@ -43,7 +44,7 @@ claude plugin install decision@ray-ds
 **Codex 等其他工具**，`-s` 后面写要装的 skill：
 
 ```bash
-npx skills add rayhezack/DataScienceSkills -g -s ray-ab-experiment-report -s maxcompute-ab-analysis -s ray-data-analysis-report -s ray-prd-writing -s decision-cards
+npx skills add rayhezack/DataScienceSkills -g -s ray-ab-experiment-report -s maxcompute-ab-analysis -s ray-data-analysis-report -s ray-prd-writing -s decision-cards -s version-overview
 ```
 
 装完重新打开工具，新开一个对话。
@@ -94,6 +95,18 @@ python3 scripts/cards.py serve examples
 
 需要 Python 3.9 以上，缺库时 `pip install -r requirements.txt`。页面只在本机能打开。
 
+### 建设总览
+
+> 开新版本 V1.2，先建总览页。
+
+一个版本一页，板块固定：要你定的事、建设框架、计划、做到哪一步、成绩、改了什么、各处版本、风险。成绩、进度和选卡情况直接读记录，其余由 AI 填写并跟着进展更新；没有评测的项目也能用。拍板卡会出现在页面最上面，点开就能选。
+
+想先看样子，在 `.agents/skills/version-overview` 目录里运行，再打开 `examples/V1.1.html`：
+
+```bash
+python3 scripts/overview.py build examples
+```
+
 ## 更新
 
 Claude Code 先更新仓库，再更新装过的插件：
@@ -130,7 +143,7 @@ python3 tools/skills.py check
 
 检查能发现文档 token、个人路径、密钥这类有固定格式的内部信息，**认不出真实业务数字**，样例要自己换成虚构的。
 
-**从本地版同步**（`ray-prd-writing`、`ray-data-analysis-report`、`decision-cards`）：
+**从本地版同步**（`ray-prd-writing`、`ray-data-analysis-report`、`decision-cards`、`version-overview`）：
 
 ```bash
 python3 tools/skills.py sync ray-prd-writing ~/.claude/skills/ray-prd-writing

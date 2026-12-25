@@ -154,6 +154,8 @@ class Cards(unittest.TestCase):
         self.assertEqual(200, send("等")); self.assertEqual(200, send("发"))
         self.assertIn("data-saved", urllib.request.urlopen(u + "/pai/b1").read().decode())
         self.assertEqual("发", json.loads(d.decided.read_text())["cards"][0]["choice"]); self.assertEqual(1, len(list((self.d / "旧判定").iterdir())))
+        (self.d / "卡片_b2.yaml").write_text(yaml.safe_dump(dict(title="t", batch="b2", when="今天", cards=[PLAIN]), allow_unicode=True), encoding="utf-8")   # 没 build 过也打得开
+        self.assertIn('class="card"', urllib.request.urlopen(u + "/pai/b2").read().decode()); self.assertTrue((self.d / "b2.html").exists())
         for bad in (lambda: send("等", "http://evil"), lambda: send("等", "http://evil", Host="evil"), lambda: urllib.request.urlopen(urllib.request.Request(u + "/pai/", headers={"Host": "evil"})), lambda: urllib.request.urlopen(u + "/b1.yaml")):
             with self.assertRaises(urllib.error.HTTPError): bad()
 

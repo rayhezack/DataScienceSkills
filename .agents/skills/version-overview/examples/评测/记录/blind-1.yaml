@@ -1,0 +1,9 @@
+# 盲测只记过没过，不写原因：写了就会照着改，下次就不算没见过的题。
+ref: b7e21c4
+results:
+  盲-1: {votes: [true, true, true], sec: 52, cmds: 4}
+  盲-2: {votes: [false, false, false], sec: 77, cmds: 6}
+  盲-3: {votes: [true, true, true], sec: 48, cmds: 3}
+  盲-4: {votes: [true, true, false], sec: 59, cmds: 4}
+  盲-5: {votes: [false, true, false], sec: 80, cmds: 7}
+  盲-6: {votes: [true, true, true], sec: 44, cmds: 3}

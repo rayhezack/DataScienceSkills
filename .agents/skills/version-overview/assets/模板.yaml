@@ -1,0 +1,37 @@
+# 建设总览的内容，每个版本一份。字段说明见 version-overview skill 的 references/fields.md，填好的样子见它的 examples/。
+now: "待填"       # 现在什么情况，一两句，先写结论
+goal: 待填。
+cards: ""         # 正在等人选的拍板卡批次；没有就留空
+need_note: 待填
+checked: 待填     # 框架、各处版本、风险最近一次核对的日期，写成 2026-01-31
+
+# 建设框架，从上到下按主线排。st：ok 建好 / warn 在做 / bad 没通过 / todo 没开始
+map:
+- {name: 待填, st: todo, now: 待填, boxes: [待填]}
+side:
+- {name: 待填, st: todo, now: 待填}
+
+# 建设计划。st：done / now / todo / next（下一版做）
+plan:
+- {st: now, t: 待填, who: 待填, ok: 待填}
+
+# 这一版的步骤条。round 读评测记录，cards 读选卡结果，其余写 state 和 text
+steps:
+- {name: 待填, state: now, text: 待填}
+
+use:   # 用的人会看到什么不同：[场景, 以前, 这一版]
+- [待填, 待填, 待填]
+where:   # [哪里, 版本, 说明]
+- [待填, 待填, 待填]
+risk:   # [风险, 说明, 怎么处理]
+- [待填, 待填, 待填]
+
+# 有评测才写，字段见 references/fields.md；没有就整块不写
+# eval:
+#   runs: 评测/记录
+#   doc: 评测/题集
+#   learn_set: 学习题.yaml
+#   learn: [{name: 第一遍, round: r1}]
+#   compare: [r1]
+#   blind_dir: 评测/盲测
+#   blind: []

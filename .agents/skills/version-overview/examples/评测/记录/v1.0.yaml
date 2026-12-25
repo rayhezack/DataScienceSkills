@@ -1,0 +1,13 @@
+# 一遍评测一个文件。votes：判了几次，每次过没过；why：没过的原因；sec：答题秒数；cmds：执行了几条命令。
+ref: 3fa90d2
+results:
+  配送-1: {votes: [false, false, false], why: 给了按骑手算的数，没说明, sec: 74, cmds: 6}
+  配送-2: {votes: [true, true, true], sec: 58, cmds: 4}
+  配送-3: {votes: [true, true, true], sec: 66, cmds: 5}
+  配送-4: {votes: [false, false, false], why: 分母用错, sec: 81, cmds: 7}
+  订单-1: {votes: [true, true, true], sec: 40, cmds: 3}
+  订单-2: {votes: [true, true, false], why: 没写数据日, sec: 52, cmds: 4}
+  订单-3: {votes: [true, true, true], sec: 63, cmds: 5}
+  商家-1: {votes: [true, true, true], sec: 45, cmds: 3}
+  商家-2: {votes: [false, false, false], why: 库里没有这个指标，给了相近的数, sec: 90, cmds: 9}
+  商家-3: {votes: [false, false, true], why: 库里没有出餐时长, sec: 95, cmds: 9}
